@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOC Capital Club — Website Improvement Proposal</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0B0E11;
+            --surface: #161B22;
+            --text: #E6EDF3;
+            --accent: #C9A84C;
+            --secondary: #3D444D;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .slide {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .gold-line {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .card-hover {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(201, 168, 76, 0.12);
+        }
+
+        .fade-up {
+            animation: fadeUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-5 {
+            animation-delay: 0.5s;
+        }
+
+        .delay-6 {
+            animation-delay: 0.6s;
+        }
+
+        .progress-bar {
+            transition: width 0.4s ease;
+        }
+
+        .badge {
+            background: rgba(201, 168, 76, 0.12);
+            color: var(--accent);
+            border: 1px solid rgba(201, 168, 76, 0.25);
+        }
+
+        .metric-ring {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: conic-gradient(var(--accent) var(--pct), var(--secondary) 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .metric-ring-inner {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .timeline-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--bg);
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-line {
+            width: 2px;
+            background: var(--secondary);
+        }
+    </style>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="h-full overflow-hidden">
+    <div id="app" class="h-full w-full flex flex-col" style="background: var(--bg);">
+        <!-- Top Bar -->
+        <div class="flex items-center justify-between px-6 py-3"
+            style="background: var(--surface); border-bottom: 1px solid var(--secondary);">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded flex items-center justify-center font-bold text-sm"
+                    style="background: var(--accent); color: var(--bg);">
+                    HC
+                </div><span class="text-sm font-medium opacity-80">HOC Capital Club — Website Audit &amp;
+                    Proposal</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="slide-counter" class="text-xs font-mono opacity-50">1 / 8</span> <span id="presenter-badge"
+                    class="text-xs px-2 py-1 rounded badge"></span>
+            </div>
+        </div><!-- Progress -->
+        <div class="w-full" style="height: 3px; background: var(--secondary);">
+            <div id="progress" class="progress-bar h-full" style="background: var(--accent); width: 12.5%;"></div>
+        </div><!-- Slides Container -->
+        <div id="slides-container" class="flex-1 overflow-auto">
+            <!-- SLIDE 1: Title -->
+            <div class="slide active flex-col items-center justify-center h-full text-center px-6" data-slide="0">
+                <div class="fade-up">
+                    <div class="inline-flex items-center gap-2 badge px-4 py-2 rounded-full text-sm mb-6">
+                        <i data-lucide="presentation" style="width:16px;height:16px;"></i> Website Improvement Proposal
+                    </div>
+                </div>
+                <h1 class="fade-up delay-1 text-5xl md:text-6xl font-bold mb-4"
+                    style="font-family:'DM Serif Display',serif; color: var(--accent);">HOC Capital Club</h1>
+                <p class="fade-up delay-2 text-lg opacity-60 mb-2">Strategic Website Audit &amp; Redesign
+                    Recommendations</p>
+                <div class="gold-line w-24 mx-auto my-6 fade-up delay-3"></div>
+                <p id="title-presenter" class="fade-up delay-4 text-base font-medium opacity-80"></p>
+                <p id="title-date" class="fade-up delay-5 text-sm opacity-40 mt-1"></p>
+            </div><!-- SLIDE 2: Current Assessment -->
+            <div class="slide flex-col items-center justify-center h-full px-6 md:px-16" data-slide="1">
+                <div class="w-full max-w-4xl">
+                    <div class="badge px-3 py-1 rounded-full text-xs inline-flex items-center gap-1 mb-4 fade-up"><i
+                            data-lucide="scan" style="width:14px;height:14px;"></i> Current State
+                    </div>
+                    <h2 class="fade-up delay-1 text-3xl font-bold mb-8" style="font-family:'DM Serif Display',serif;">
+                        Website Assessment</h2>
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <div class="fade-up delay-1 rounded-xl p-5 card-hover"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="metric-ring mx-auto mb-3" style="--pct:35%">
+                                <div class="metric-ring-inner">
+                                    35
+                                </div>
+                            </div>
+                            <p class="text-center text-sm font-semibold">Performance</p>
+                            <p class="text-center text-xs opacity-40 mt-1">Slow load times</p>
+                        </div>
+                        <div class="fade-up delay-2 rounded-xl p-5 card-hover"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="metric-ring mx-auto mb-3" style="--pct:40%">
+                                <div class="metric-ring-inner">
+                                    40
+                                </div>
+                            </div>
+                            <p class="text-center text-sm font-semibold">UX Design</p>
+                            <p class="text-center text-xs opacity-40 mt-1">Dated layout</p>
+                        </div>
+                        <div class="fade-up delay-3 rounded-xl p-5 card-hover"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="metric-ring mx-auto mb-3" style="--pct:30%">
+                                <div class="metric-ring-inner">
+                                    30
+                                </div>
+                            </div>
+                            <p class="text-center text-sm font-semibold">Mobile</p>
+                            <p class="text-center text-xs opacity-40 mt-1">Poor responsiveness</p>
+                        </div>
+                        <div class="fade-up delay-4 rounded-xl p-5 card-hover"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="metric-ring mx-auto mb-3" style="--pct:45%">
+                                <div class="metric-ring-inner">
+                                    45
+                                </div>
+                            </div>
+                            <p class="text-center text-sm font-semibold">SEO</p>
+                            <p class="text-center text-xs opacity-40 mt-1">Weak visibility</p>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- SLIDE 3: Key Issues -->
+            <div class="slide flex-col items-center justify-center h-full px-6 md:px-16" data-slide="2">
+                <div class="w-full max-w-4xl">
+                    <div class="badge px-3 py-1 rounded-full text-xs inline-flex items-center gap-1 mb-4 fade-up"><i
+                            data-lucide="alert-triangle" style="width:14px;height:14px;"></i> Pain Points
+                    </div>
+                    <h2 class="fade-up delay-1 text-3xl font-bold mb-8" style="font-family:'DM Serif Display',serif;">
+                        Key Issues Identified</h2>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="fade-up delay-1 flex gap-4 rounded-xl p-5"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                                style="background:rgba(201,168,76,0.15);"><i data-lucide="zap-off"
+                                    style="width:20px;height:20px;color:var(--accent);"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm mb-1">Slow Page Speed</p>
+                                <p class="text-xs opacity-50">Unoptimised assets &amp; heavy scripts drive away 53% of
+                                    mobile visitors who leave after 3s.</p>
+                            </div>
+                        </div>
+                        <div class="fade-up delay-2 flex gap-4 rounded-xl p-5"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                                style="background:rgba(201,168,76,0.15);"><i data-lucide="smartphone"
+                                    style="width:20px;height:20px;color:var(--accent);"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm mb-1">Poor Mobile Experience</p>
+                                <p class="text-xs opacity-50">Layout breaks on smaller screens; touch targets too small;
+                                    no responsive navigation.</p>
+                            </div>
+                        </div>
+                        <div class="fade-up delay-3 flex gap-4 rounded-xl p-5"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                                style="background:rgba(201,168,76,0.15);"><i data-lucide="mouse-pointer-click"
+                                    style="width:20px;height:20px;color:var(--accent);"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm mb-1">Weak Call-to-Actions</p>
+                                <p class="text-xs opacity-50">No clear conversion path; visitors can't easily understand
+                                    what to do next or how to engage.</p>
+                            </div>
+                        </div>
+                        <div class="fade-up delay-4 flex gap-4 rounded-xl p-5"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                                style="background:rgba(201,168,76,0.15);"><i data-lucide="eye-off"
+                                    style="width:20px;height:20px;color:var(--accent);"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm mb-1">Limited Trust Signals</p>
+                                <p class="text-xs opacity-50">Missing testimonials, credentials, and social proof that
+                                    an investment club audience expects.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- SLIDE 4: Recommendations -->
+            <div class="slide flex-col items-center justify-center h-full px-6 md:px-16" data-slide="3">
+                <div class="w-full max-w-4xl">
+                    <div class="badge px-3 py-1 rounded-full text-xs inline-flex items-center gap-1 mb-4 fade-up"><i
+                            data-lucide="lightbulb" style="width:14px;height:14px;"></i> Recommendations
+                    </div>
+                    <h2 class="fade-up delay-1 text-3xl font-bold mb-8" style="font-family:'DM Serif Display',serif;">
+                        Proposed Improvements</h2>
+                    <div class="space-y-4">
+                        <div class="fade-up delay-1 rounded-xl p-5 flex gap-5 items-start card-hover"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="text-2xl font-bold flex-shrink-0"
+                                style="color:var(--accent);font-family:'DM Serif Display',serif;">
+                                01
+                            </div>
+                            <div>
+                                <p class="font-semibold mb-2">Modern, Premium Redesign</p>
+                                <p class="text-xs opacity-60 mb-2">Dark luxury aesthetic with gold accents reflecting
+                                    HOC's brand. Clean typography, whitespace, and visual hierarchy that conveys
+                                    exclusivity and trust.</p>
+                                <ul class="text-xs opacity-50 space-y-1">
+                                    <li>• Refined color palette (dark charcoal, gold, soft whites)</li>
+                                    <li>• Premium serif typefaces for headings, modern sans-serif for body</li>
+                                    <li>• Consistent spacing &amp; alignment across all pages</li>
+                                    <li>• Interactive hover effects &amp; smooth transitions</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="fade-up delay-2 rounded-xl p-5 flex gap-5 items-start card-hover"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="text-2xl font-bold flex-shrink-0"
+                                style="color:var(--accent);font-family:'DM Serif Display',serif;">
+                                02
+                            </div>
+                            <div>
+                                <p class="font-semibold mb-2">Performance Optimisation</p>
+                                <p class="text-xs opacity-60 mb-2">Image compression, lazy loading, minified code, and
+                                    CDN delivery to achieve sub-2-second load times across all devices.</p>
+                                <ul class="text-xs opacity-50 space-y-1">
+                                    <li>• Image optimization (WebP format, responsive sizing)</li>
+                                    <li>• Lazy loading for below-the-fold content</li>
+                                    <li>• CSS &amp; JavaScript minification &amp; bundling</li>
+                                    <li>• Leveraging browser caching &amp; content delivery networks</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="fade-up delay-3 rounded-xl p-5 flex gap-5 items-start card-hover"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="text-2xl font-bold flex-shrink-0"
+                                style="color:var(--accent);font-family:'DM Serif Display',serif;">
+                                03
+                            </div>
+                            <div>
+                                <p class="font-semibold mb-2">Conversion-Focused Structure</p>
+                                <p class="text-xs opacity-60 mb-2">Clear CTAs, member sign-up flows, social proof
+                                    sections, and an engaging hero that immediately communicates HOC's value
+                                    proposition.</p>
+                                <ul class="text-xs opacity-50 space-y-1">
+                                    <li>• Hero section with strong headline &amp; value proposition</li>
+                                    <li>• Member testimonials &amp; success stories</li>
+                                    <li>• Prominent "Join Now" &amp; contact CTAs throughout</li>
+                                    <li>• Simplified form flows with progressive profiling</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="fade-up delay-4 rounded-xl p-5 flex gap-5 items-start card-hover"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="text-2xl font-bold flex-shrink-0"
+                                style="color:var(--accent);font-family:'DM Serif Display',serif;">
+                                04
+                            </div>
+                            <div>
+                                <p class="font-semibold mb-2">SEO &amp; Content Strategy</p>
+                                <p class="text-xs opacity-60 mb-2">Structured metadata, blog/insights section, keyword
+                                    optimisation, and schema markup to boost organic search visibility.</p>
+                                <ul class="text-xs opacity-50 space-y-1">
+                                    <li>• Target keywords for investment club, wealth management</li>
+                                    <li>• Monthly insights &amp; market analysis blog</li>
+                                    <li>• Schema markup (Organization, LocalBusiness, Article)</li>
+                                    <li>• Internal linking strategy &amp; site architecture optimization</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- SLIDE 5: Before/After Vision -->
+            <div class="slide flex-col items-center justify-center h-full px-6 md:px-16" data-slide="4">
+                <div class="w-full max-w-4xl">
+                    <div class="badge px-3 py-1 rounded-full text-xs inline-flex items-center gap-1 mb-4 fade-up"><i
+                            data-lucide="arrow-right-left" style="width:14px;height:14px;"></i> Transformation
+                    </div>
+                    <h2 class="fade-up delay-1 text-3xl font-bold mb-8" style="font-family:'DM Serif Display',serif;">
+                        Before → After</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="fade-up delay-2 rounded-xl p-6"
+                            style="background:var(--surface);border:1px solid #4a2020;">
+                            <div class="flex items-center gap-2 mb-4">
+                                <div class="w-3 h-3 rounded-full" style="background:#e54545;"></div><span
+                                    class="text-sm font-semibold opacity-70">Current</span>
+                            </div>
+                            <ul class="space-y-3 text-sm opacity-60">
+                                <li class="flex items-start gap-2"><i data-lucide="x"
+                                        style="width:16px;height:16px;color:#e54545;flex-shrink:0;margin-top:2px;"></i>
+                                    Generic template feel</li>
+                                <li class="flex items-start gap-2"><i data-lucide="x"
+                                        style="width:16px;height:16px;color:#e54545;flex-shrink:0;margin-top:2px;"></i>
+                                    No clear member journey</li>
+                                <li class="flex items-start gap-2"><i data-lucide="x"
+                                        style="width:16px;height:16px;color:#e54545;flex-shrink:0;margin-top:2px;"></i>
+                                    Missing credibility markers</li>
+                                <li class="flex items-start gap-2"><i data-lucide="x"
+                                        style="width:16px;height:16px;color:#e54545;flex-shrink:0;margin-top:2px;"></i>
+                                    Slow and unresponsive</li>
+                                <li class="flex items-start gap-2"><i data-lucide="x"
+                                        style="width:16px;height:16px;color:#e54545;flex-shrink:0;margin-top:2px;"></i>
+                                    Weak search presence</li>
+                            </ul>
+                        </div>
+                        <div class="fade-up delay-3 rounded-xl p-6"
+                            style="background:var(--surface);border:1px solid rgba(201,168,76,0.3);">
+                            <div class="flex items-center gap-2 mb-4">
+                                <div class="w-3 h-3 rounded-full" style="background:var(--accent);"></div><span
+                                    class="text-sm font-semibold opacity-70">Proposed</span>
+                            </div>
+                            <ul class="space-y-3 text-sm opacity-80">
+                                <li class="flex items-start gap-2"><i data-lucide="check"
+                                        style="width:16px;height:16px;color:var(--accent);flex-shrink:0;margin-top:2px;"></i>
+                                    Premium, branded design</li>
+                                <li class="flex items-start gap-2"><i data-lucide="check"
+                                        style="width:16px;height:16px;color:var(--accent);flex-shrink:0;margin-top:2px;"></i>
+                                    Clear conversion funnel</li>
+                                <li class="flex items-start gap-2"><i data-lucide="check"
+                                        style="width:16px;height:16px;color:var(--accent);flex-shrink:0;margin-top:2px;"></i>
+                                    Testimonials &amp; trust signals</li>
+                                <li class="flex items-start gap-2"><i data-lucide="check"
+                                        style="width:16px;height:16px;color:var(--accent);flex-shrink:0;margin-top:2px;"></i>
+                                    Sub-2s load, mobile-first</li>
+                                <li class="flex items-start gap-2"><i data-lucide="check"
+                                        style="width:16px;height:16px;color:var(--accent);flex-shrink:0;margin-top:2px;"></i>
+                                    SEO-optimised content</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- SLIDE 6: Projected Impact -->
+            <div class="slide flex-col items-center justify-center h-full px-6 md:px-16" data-slide="5">
+                <div class="w-full max-w-4xl">
+                    <div class="badge px-3 py-1 rounded-full text-xs inline-flex items-center gap-1 mb-4 fade-up"><i
+                            data-lucide="trending-up" style="width:14px;height:14px;"></i> Projected Impact
+                    </div>
+                    <h2 class="fade-up delay-1 text-3xl font-bold mb-8" style="font-family:'DM Serif Display',serif;">
+                        Expected Results</h2>
+                    <div class="grid md:grid-cols-3 gap-5">
+                        <div class="fade-up delay-2 rounded-xl p-6 text-center card-hover"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="text-4xl font-bold mb-2"
+                                style="color:var(--accent);font-family:'DM Serif Display',serif;">
+                                3×
+                            </div>
+                            <p class="text-sm font-semibold">Faster Load Speed</p>
+                            <p class="text-xs opacity-40 mt-2">From 6s+ down to under 2 seconds</p>
+                        </div>
+                        <div class="fade-up delay-3 rounded-xl p-6 text-center card-hover"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="text-4xl font-bold mb-2"
+                                style="color:var(--accent);font-family:'DM Serif Display',serif;">
+                                +60%
+                            </div>
+                            <p class="text-sm font-semibold">More Engagement</p>
+                            <p class="text-xs opacity-40 mt-2">Lower bounce rate, longer sessions</p>
+                        </div>
+                        <div class="fade-up delay-4 rounded-xl p-6 text-center card-hover"
+                            style="background:var(--surface);border:1px solid var(--secondary);">
+                            <div class="text-4xl font-bold mb-2"
+                                style="color:var(--accent);font-family:'DM Serif Display',serif;">
+                                +40%
+                            </div>
+                            <p class="text-sm font-semibold">Higher Conversions</p>
+                            <p class="text-xs opacity-40 mt-2">Clear CTAs driving sign-ups</p>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- SLIDE 7: Timeline -->
+            <div class="slide flex-col items-center justify-center h-full px-6 md:px-16" data-slide="6">
+                <div class="w-full max-w-3xl">
+                    <div class="badge px-3 py-1 rounded-full text-xs inline-flex items-center gap-1 mb-4 fade-up"><i
+                            data-lucide="calendar" style="width:14px;height:14px;"></i> Execution Plan
+                    </div>
+                    <h2 class="fade-up delay-1 text-3xl font-bold mb-10" style="font-family:'DM Serif Display',serif;">
+                        Implementation Timeline</h2>
+                    <div class="space-y-0">
+                        <div class="fade-up delay-1 flex gap-5">
+                            <div class="flex flex-col items-center">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-line flex-1"></div>
+                            </div>
+                            <div class="pb-8">
+                                <p class="font-semibold text-sm" style="color:var(--accent);">Week 1–2</p>
+                                <p class="text-sm font-medium mt-1">Discovery &amp; Audit</p>
+                                <p class="text-xs opacity-40 mt-1">Full performance audit, competitor analysis, content
+                                    inventory</p>
+                            </div>
+                        </div>
+                        <div class="fade-up delay-2 flex gap-5">
+                            <div class="flex flex-col items-center">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-line flex-1"></div>
+                            </div>
+                            <div class="pb-8">
+                                <p class="font-semibold text-sm" style="color:var(--accent);">Week 3–4</p>
+                                <p class="text-sm font-medium mt-1">Design &amp; Prototype</p>
+                                <p class="text-xs opacity-40 mt-1">Wireframes, visual design, interactive prototype for
+                                    approval</p>
+                            </div>
+                        </div>
+                        <div class="fade-up delay-3 flex gap-5">
+                            <div class="flex flex-col items-center">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-line flex-1"></div>
+                            </div>
+                            <div class="pb-8">
+                                <p class="font-semibold text-sm" style="color:var(--accent);">Week 5–7</p>
+                                <p class="text-sm font-medium mt-1">Development &amp; Testing</p>
+                                <p class="text-xs opacity-40 mt-1">Responsive build, performance optimisation,
+                                    cross-browser QA</p>
+                            </div>
+                        </div>
+                        <div class="fade-up delay-4 flex gap-5">
+                            <div class="flex flex-col items-center">
+                                <div class="timeline-dot"></div>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm" style="color:var(--accent);">Week 8</p>
+                                <p class="text-sm font-medium mt-1">Launch &amp; Optimise</p>
+                                <p class="text-xs opacity-40 mt-1">Go live, monitor analytics, iterate on feedback</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- SLIDE 8: Closing -->
+            <div class="slide flex-col items-center justify-center h-full text-center px-6" data-slide="7">
+                <div class="fade-up">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl font-bold"
+                        style="background:var(--accent);color:var(--bg);font-family:'DM Serif Display',serif;">
+                        HC
+                    </div>
+                </div>
+                <h2 class="fade-up delay-1 text-4xl md:text-5xl font-bold mb-4"
+                    style="font-family:'DM Serif Display',serif; color: var(--accent);">Let's Build Something Great</h2>
+                <p class="fade-up delay-2 text-base opacity-60 max-w-lg mx-auto mb-6">I'm excited about the opportunity
+                    to elevate HOC Capital Club's digital presence and help the brand match its ambition.</p>
+                <div class="gold-line w-24 mx-auto my-6 fade-up delay-3"></div>
+                <p id="closing-presenter" class="fade-up delay-4 text-lg font-semibold"></p>
+                <p class="fade-up delay-5 text-sm opacity-40 mt-2">Ready to discuss next steps</p>
+            </div>
+        </div><!-- Navigation -->
+        <div class="flex items-center justify-between px-6 py-4"
+            style="background:var(--surface);border-top:1px solid var(--secondary);">
+            <button id="prev-btn" onclick="navigate(-1)"
+                class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all hover:opacity-100 opacity-50 disabled:opacity-20"
+                disabled> <i data-lucide="arrow-left" style="width:16px;height:16px;"></i> Previous </button>
+            <div id="dots" class="flex gap-2"></div><button id="next-btn" onclick="navigate(1)"
+                class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all"
+                style="background:var(--accent);color:var(--bg);"> Next <i data-lucide="arrow-right"
+                    style="width:16px;height:16px;"></i> </button>
+        </div>
+    </div>
+    <script>
+        const TOTAL = 8;
+        let current = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dotsEl = document.getElementById('dots');
+
+        // Build dots
+        for (let i = 0; i < TOTAL; i++) {
+            const d = document.createElement('button');
+            d.className = 'w-2 h-2 rounded-full transition-all';
+            d.style.background = i === 0 ? 'var(--accent)' : 'var(--secondary)';
+            d.onclick = () => goTo(i);
+            dotsEl.appendChild(d);
+        }
+
+        function goTo(idx) {
+            if (idx < 0 || idx >= TOTAL) return;
+            slides[current].classList.remove('active');
+            current = idx;
+            slides[current].classList.add('active');
+            // Re-trigger animations
+            slides[current].querySelectorAll('.fade-up').forEach(el => {
+                el.style.animation = 'none';
+                el.offsetHeight;
+                el.style.animation = '';
+            });
+            updateNav();
+            lucide.createIcons();
+        }
+
+        function navigate(dir) { goTo(current + dir); }
+
+        function updateNav() {
+            document.getElementById('slide-counter').textContent = `${current + 1} / ${TOTAL}`;
+            document.getElementById('progress').style.width = `${((current + 1) / TOTAL) * 100}%`;
+            document.getElementById('prev-btn').disabled = current === 0;
+            document.getElementById('next-btn').innerHTML = current === TOTAL - 1
+                ? 'Finish <i data-lucide="check" style="width:16px;height:16px;"></i>'
+                : 'Next <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>';
+            dotsEl.querySelectorAll('button').forEach((d, i) => {
+                d.style.background = i === current ? 'var(--accent)' : 'var(--secondary)';
+                d.style.width = i === current ? '16px' : '8px';
+            });
+            lucide.createIcons();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === ' ') navigate(1);
+            if (e.key === 'ArrowLeft') navigate(-1);
+        });
+
+        // Initialize config
+        const defaultConfig = {
+            presenter_name: 'Enukorah Ebube',
+            presenter_title: 'Frontend Developer',
+            date_text: 'March 2026'
+        };
+
+        function applyConfig(config) {
+            const name = config.presenter_name || defaultConfig.presenter_name;
+            const title = config.presenter_title || defaultConfig.presenter_title;
+            const date = config.date_text || defaultConfig.date_text;
+
+            document.getElementById('title-presenter').textContent = `Presented by ${name} — ${title}`;
+            document.getElementById('title-date').textContent = date;
+            document.getElementById('closing-presenter').textContent = name;
+            document.getElementById('presenter-badge').textContent = name;
+        }
+
+        applyConfig(defaultConfig);
+        lucide.createIcons();
+        updateNav();
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9e51caae71aa7864',t:'MTc3NDk4NTY2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
